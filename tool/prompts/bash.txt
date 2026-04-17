@@ -1,0 +1,50 @@
+Execute a shell command. Use this to run tests, build code, install dependencies, start servers, etc.
+
+## Background Mode (NEW!)
+
+**For servers and long-running processes, set background=true:**
+- Web servers (go run ., npm run dev, python app.py)
+- Database servers
+- Development servers
+- Any process that should keep running
+
+**Background processes:**
+- Start immediately and return (no timeout)
+- Keep running after the command returns
+- Return PID for tracking
+- Perfect for starting applications!
+
+**Example - Start a server:**
+```json
+{
+  "command": "go run .",
+  "workingDirectory": "./backend",
+  "background": true
+}
+```
+
+## Regular Mode (background=false, default)
+
+**Use for quick commands:**
+- Build commands (npm build, go build)
+- Install dependencies (npm install, pip install)
+- Run tests (npm test, pytest)
+- One-time scripts
+
+Usage:
+- Commands run with timeout (default: 30s, configurable)
+- Output is captured and returned
+- Use workingDirectory to set where the command runs
+- Non-zero exit codes are reported but not treated as errors
+- Long output is truncated
+
+Be careful with:
+- Destructive commands (rm, mv, etc.) - always ask for permission
+- Commands that require user input - they will hang
+
+Examples:
+- "ls -la" - list files
+- "go test ./..." - run tests
+- "git status" - check git status
+- "npm install" - install dependencies
+- {"command": "go run .", "background": true} - start server

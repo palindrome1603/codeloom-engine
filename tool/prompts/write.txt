@@ -1,0 +1,27 @@
+Create a new file with the specified content.
+
+This tool creates a new file at the given path with the specified content. If parent directories don't exist, they will be created automatically.
+
+Use this tool to:
+- Create new files
+- Initialize configuration files
+- Generate boilerplate code
+- Save generated content
+
+Parameters:
+- path: Path to the file to create (absolute or relative)
+- content: The content to write to the file
+- overwrite: Whether to overwrite if file exists (default: false)
+
+Important:
+- File will be created with 0644 permissions
+- Parent directories will be created with 0755 permissions
+- If file exists and overwrite is false, operation will fail
+- Use overwrite: true carefully to avoid data loss
+
+Example:
+{
+  "path": "src/config.json",
+  "content": "{\n  \"version\": \"1.0\"\n}",
+  "overwrite": false
+}

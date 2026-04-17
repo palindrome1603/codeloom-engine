@@ -1,0 +1,20 @@
+Edit a file by replacing exact text. The oldText must match exactly what's in the file.
+
+Usage:
+- Always read the file first to get the current contents
+- The oldText parameter must match EXACTLY (including whitespace and line breaks)
+- Use this for small, focused edits
+- For multiple edits, use multiple tool calls
+- If oldText is not found, the tool will fail - read the file again to get current state
+
+Example:
+If the file contains:
+```
+func hello() {
+    fmt.Println("Hello")
+}
+```
+
+To change to "Hi", use:
+oldText: 'fmt.Println("Hello")'
+newText: 'fmt.Println("Hi")'
